@@ -13,6 +13,13 @@ mvn test
 ```
 Expected: `RoutingTest` passes with 3 tests and `BUILD SUCCESS`.
 
+Run a single test: `mvn test -Dtest=RoutingTest#writeOnReplicaPathFails`.
+
+## Where to look
+- `src/test/java/lab/RoutingTest.java`: the whole experiment.
+- `src/main/java/lab/RoutingDataSource.java`: the router under test.
+- `pom.xml`: standalone Maven project; persistence stack is PostgreSQL JDBC driver (no ORM, no framework).
+
 ## What it proves
 - `RoutingDataSource.on(REPLICA, ...)` reads from the replica, `on(PRIMARY, ...)` and the default read from the primary.
 - A write on the replica path fails with SQLState `25006` (read-only transaction), because the replica `DataSource` uses `setReadOnlyMode("always")`.
@@ -27,3 +34,5 @@ Expected: `RoutingTest` passes with 3 tests and `BUILD SUCCESS`.
 ## When not to use it
 - When all reads must see the latest write.
 - As a production router; use a framework or a proxy with health checks and failover.
+
+Back to the [repository overview](../README.md).

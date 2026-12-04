@@ -13,6 +13,12 @@ mvn test
 ```
 Expected: `EnversAuditTest` passes with 1 test and `BUILD SUCCESS`.
 
+Run a single test: `mvn test -Dtest=EnversAuditTest#everyChangeIsAVersionedRow`.
+
+## Where to look
+- `src/test/java/lab/EnversAuditTest.java`: the whole experiment.
+- `pom.xml`: standalone Maven project; persistence stack is Hibernate ORM + Envers.
+
 ## What it proves
 - Persisting, updating and removing order 1 in three transactions gives exactly 3 revisions.
 - `reader.find` at each revision returns status `NEW`, then `PAID`, then `null` for the deleted state.
@@ -27,3 +33,5 @@ Expected: `EnversAuditTest` passes with 1 test and `BUILD SUCCESS`.
 ## When not to use it
 - For high-volume tables where full history is not needed.
 - When you need event-sourcing semantics rather than a change log.
+
+Back to the [repository overview](../README.md).

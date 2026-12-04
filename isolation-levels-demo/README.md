@@ -13,6 +13,12 @@ mvn -q test
 ```
 Expected: `IsolationTest` passes with 6 tests (run without `-q` to see `Tests run: 6, Failures: 0`). With `-q` the only output is a few SLF4J warnings.
 
+Run a single test: `mvn test -Dtest=IsolationTest#serializablePreventsWriteSkew`.
+
+## Where to look
+- `src/test/java/lab/IsolationTest.java`: the whole experiment.
+- `pom.xml`: standalone Maven project; persistence stack is PostgreSQL JDBC driver (no ORM).
+
 ## What it proves
 - READ UNCOMMITTED behaves as READ COMMITTED in Postgres, so a dirty read never happens (`dirtyReadNeverHappensInPostgres`).
 - READ COMMITTED returns a different answer to the same query, and a new row appears (`nonRepeatableReadAtReadCommitted`, `phantomAtReadCommitted`).
@@ -27,3 +33,5 @@ Expected: `IsolationTest` passes with 6 tests (run without `-q` to see `Tests ru
 ## When not to use it
 - As a guide to isolation on MySQL, Oracle or SQL Server.
 - As a replacement for load tests of real contention.
+
+Back to the [repository overview](../README.md).

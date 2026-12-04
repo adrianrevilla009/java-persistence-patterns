@@ -13,6 +13,12 @@ mvn test
 ```
 Expected: `LockingTest` passes with 2 tests and `BUILD SUCCESS`. The log also shows a Postgres error `could not obtain lock on row in relation "account"`; that is the expected NOWAIT failure.
 
+Run a single test: `mvn test -Dtest=LockingTest#optimisticConflictThenRetry`.
+
+## Where to look
+- `src/test/java/lab/LockingTest.java`: the whole experiment.
+- `pom.xml`: standalone Maven project; persistence stack is Hibernate ORM.
+
 ## What it proves
 - In `optimisticConflictThenRetry`, two sessions read version 0; the second commit throws `OptimisticLockException`, and a retried unit of work leaves the balance at 130.
 - In `pessimisticWriteBlocksSecondWriter`, `PESSIMISTIC_WRITE` (`SELECT ... FOR UPDATE`) in one session makes the second session fail at once with lock timeout 0.
@@ -26,3 +32,5 @@ Expected: `LockingTest` passes with 2 tests and `BUILD SUCCESS`. The log also sh
 ## When not to use it
 - For hot rows with constant contention, where optimistic retries storm; consider a pessimistic lock or an atomic `UPDATE`.
 - For long user "think time", where a database lock would be held far too long.
+
+Back to the [repository overview](../README.md).

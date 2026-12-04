@@ -13,6 +13,12 @@ mvn test
 ```
 Expected: `CitusTest` passes with 2 tests and `BUILD SUCCESS`.
 
+Run a single test: `mvn test -Dtest=CitusTest#shardKeyFilterTouchesOneShardOthersFanOut`.
+
+## Where to look
+- `src/test/java/lab/CitusTest.java`: the whole experiment.
+- `pom.xml`: standalone Maven project; persistence stack is PostgreSQL JDBC driver (no ORM).
+
 ## What it proves
 - `create_distributed_table('orders', 'customer_id')` with `citus.shard_count = 8` creates 8 shards in `citus_shards`.
 - All 1000 inserted rows are still visible through one `count(*)`.
@@ -27,3 +33,5 @@ Expected: `CitusTest` passes with 2 tests and `BUILD SUCCESS`.
 ## When not to use it
 - For a multi-node cluster: this is one node, so network cost, rebalancing and failover were not exercised.
 - For data that fits comfortably on a single Postgres.
+
+Back to the [repository overview](../README.md).

@@ -13,6 +13,12 @@ mvn test
 ```
 Expected: `SecondLevelCacheTest` passes with 1 test and `BUILD SUCCESS`.
 
+Run a single test: `mvn test -Dtest=SecondLevelCacheTest#missThenHitThenMissAfterEvict`.
+
+## Where to look
+- `src/test/java/lab/SecondLevelCacheTest.java`: the whole experiment.
+- `pom.xml`: standalone Maven project; persistence stack is Hibernate ORM + hibernate-jcache + Ehcache.
+
 ## What it proves
 - The first load in a fresh session is a cache miss and prepares 1 SQL statement.
 - The second load in another fresh session is a cache hit and prepares no new statement.
@@ -27,3 +33,5 @@ Expected: `SecondLevelCacheTest` passes with 1 test and `BUILD SUCCESS`.
 ## When not to use it
 - For frequently updated entities, where invalidation outweighs the saved reads.
 - When the database is shared with writers that bypass Hibernate.
+
+Back to the [repository overview](../README.md).
